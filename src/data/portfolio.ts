@@ -395,18 +395,20 @@ export const projects: Project[] = [
     title: "AI Job Hunter",
     year: "2026",
     description:
-      "Personal job-search agent: it checks LinkedIn for new AI roles every few minutes, reads each full job description, asks an LLM whether my profile is a real fit, and sends the good ones to Telegram within minutes of posting. A dashboard tracks every application, the resume used, referrals and interview rounds.",
+      "Open-source (MIT) job-search agent: it checks LinkedIn for new AI roles every few minutes, reads each full job description, asks an LLM whether my profile is a real fit, and sends the good ones to Telegram within minutes of posting. A dashboard tracks every application, the resume used, referrals and interview rounds. Anyone can fork it and run their own copy for free.",
     highlights: [
       "No login and no browser automation: it reads LinkedIn's public guest job pages, so no account is ever at risk. Rate limits (HTTP 429) are retried with growing waits, and every scan records how many requests were blocked.",
       "An eligibility judge in two layers: deterministic rules first (years asked, senior titles, blocked companies, duplicates), then an LLM returning a Pydantic-validated verdict with match score, matched and missing skills. Providers fail over in order: Gemini, Mistral, Cerebras, Groq.",
       "Scans are triggered every 5 minutes by an external cron and from Telegram (\"run now\"). The web app dispatches a GitHub Actions workflow, so scans run on GitHub's runners while the dashboard stays on Render's free tier. A lease lock in Postgres stops two scans from running at once.",
       "Each Telegram alert shows the match score, applicant count and how long ago the job was posted, and flags likely reposts (very new but already 100+ applicants), with Applied / Skip / Save buttons wired back through a secured webhook.",
       "FastAPI dashboard: jobs feed, search profiles per keyword, resumes, applications with the exact resume sent, referral contacts per company, interview rounds, and a status page with scan history.",
+      "Set up as a real open-source project: MIT license, a test suite that runs on every push and pull request, a one-click Render blueprint, a contributing guide and issue templates. CI on Linux caught a bug Windows hid: GitHub Actions sets GITHUB_WORKFLOW on every runner, which silently overrode a setting with the same name.",
+      "Locked down for a public repo: keys only in GitHub and Render secrets, the Telegram webhook checked by secret token and chat id, and logins paused after repeated wrong passwords.",
     ],
     tags: ["Python", "FastAPI", "Jinja2", "Tailwind CSS", "SQLAlchemy", "PostgreSQL (Neon)", "httpx", "BeautifulSoup", "Pydantic", "Gemini / Mistral / Cerebras / Groq", "Telegram Bot API", "GitHub Actions", "Render", "pytest"],
     link: "https://github.com/sanket801036/AI-Job-Hunter",
     featured: true,
-    metrics: [{ value: "5 min", label: "Scan interval" }, { value: "141", label: "Jobs screened in one day" }, { value: "5", label: "LLM providers with failover" }, { value: "38", label: "Tests" }],
+    metrics: [{ value: "5 min", label: "Scan interval" }, { value: "141", label: "Jobs screened in one day" }, { value: "4", label: "LLM providers with failover" }, { value: "39", label: "Tests in CI" }],
   },
   {
     title: "College ERP Portal",
